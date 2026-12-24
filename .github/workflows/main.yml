@@ -18,9 +18,16 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          test -s README.md
-          test -s PROMPT.md
-          test -s src/app.py
+          missing=0
+          for f in README.md PROMPT.md src/app.py; do
+            if [ ! -s "$f" ]; then
+              echo "MISSING OR EMPTY: $f"
+              missing=1
+            fi
+          done
+          ls -la
+          ls -la src 2>/dev/null || true
+          exit "$missing"
 
       - name: Compile and self-test Python app
         shell: bash
