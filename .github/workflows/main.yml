@@ -1,1 +1,39 @@
+name: Project Setup & App Check
 
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Verify required files
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -s README.md
+          test -s PROMPT.md
+          test -s src/app.py
+
+      - name: Compile and self-test Python app
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m py_compile src/app.py
+          python3 src/app.py --self-test
+
+      - name: Basic secret scan
+        shell: bash
+        run: |
+          set -euo pipefail
+          if grep -rnE "(AIza[0-9A-Za-z_-]{35}|sk-[A-Za-z0-9]{20,}|ghp_[A-Za-z0-9]{36})" . --exclude-dir=.git; then
+            echo "Potential secret detected!"
+            exit 1
+          fi
