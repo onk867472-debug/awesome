@@ -120,7 +120,8 @@ def main() -> int:
     agent = AgentOrchestrator()
     print("=== Awesome LLM Apps Starter Agent ===")
     print(f"Provider: {agent.config.provider} | Model: {agent.config.model}")
-    print("Ketik 'exit' untuk keluar.\n")
+    print("Ketik 'exit' untuk keluar.
+")
 
     while True:
         try:
@@ -130,12 +131,15 @@ def main() -> int:
                 return 0
             if not user_input:
                 continue
-            print(f"Agent: {agent.run(user_input)}\n")
+            print(f"Agent: {agent.run(user_input)}
+")
         except (KeyboardInterrupt, EOFError):
-            print("\nSelesai.")
+            print("
+Selesai.")
             return 0
         except (urllib.error.URLError, ValueError, KeyError) as exc:
-            print(f"Error: {exc}\n")
+            print(f"Error: {exc}
+")
 
 
 if __name__ == "__main__":
